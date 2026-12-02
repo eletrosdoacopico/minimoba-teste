@@ -17,10 +17,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Preparar templates de exportação
+      - name: Preparar Godot
         run: |
-          mkdir -v -p ~/.local/share/godot/export_templates/
-          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -v -p ~/.local/share/godot/export_templates ~/.config
+          mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
+          cp -r /root/.config/godot ~/.config/ || true
+          cp -r /root/.local/share/godot/keystores ~/.local/share/godot/ || true
 
       - name: Importar projeto
         run: godot --headless --import || true
@@ -40,8 +42,8 @@ jobs:
         if: env.HAS_KEYSTORE == 'true'
         run: |
           mkdir -p android/build
-          unzip -o ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/android_source.zip -d android/build
-          echo "${GODOT_VERSION}.stable" > android/.build_version
+          unzip -o ~/.local/share/godot/export_templates/4.3.stable/android_source.zip -d android/build
+          echo "4.3.stable" > android/.build_version
 
       - name: Decodificar keystore
         if: env.HAS_KEYSTORE == 'true'
